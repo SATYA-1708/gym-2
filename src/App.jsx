@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -10,13 +10,18 @@ import Facilities from "./pages/Facilities";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
 
-function App() {
+function ScrollToTop() {
+  const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, []);
+  }, [pathname]);
+  return null;
+}
 
+function App() {
   return (
     <Router>
+      <ScrollToTop />
       <div className="min-h-screen bg-black">
         <Navbar />
         <Routes>
@@ -29,6 +34,7 @@ function App() {
           <Route path="/contact" element={<Contact />} />
         </Routes>
         <Footer />
+        <p className="bg-black px-4 py-3 text-center text-sm text-gray-300">Portfolio demo. Not a membership or booking service.</p>
       </div>
     </Router>
   );
