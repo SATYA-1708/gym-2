@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FaCheckCircle, FaTimes } from 'react-icons/fa';
 import { membershipPlans } from '../data/gymData';
-import { saveMembershipApplication } from '../lib/localStorage';
 
 const Membership = () => {
   const [plans, setPlans] = useState([]);
@@ -13,7 +12,6 @@ const Membership = () => {
     email: '',
     phone: ''
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
   useEffect(() => {
@@ -29,6 +27,7 @@ const Membership = () => {
 
   const handleApply = (plan) => {
     setSelectedPlan(plan);
+    setSubmitStatus(null);
     setShowForm(true);
   };
 
@@ -38,28 +37,8 @@ const Membership = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-
-    try {
-      saveMembershipApplication({
-        full_name: formData.full_name,
-        email: formData.email,
-        phone: formData.phone,
-        plan_id: selectedPlan.id
-      });
-      setSubmitStatus('success');
-      setFormData({ full_name: '', email: '', phone: '' });
-      setTimeout(() => {
-        setShowForm(false);
-        setSubmitStatus(null);
-      }, 2000);
-    } catch (error) {
-      console.error('Failed to save membership application locally', error);
-      setSubmitStatus('error');
-    } finally {
-      setIsSubmitting(false);
-    }
+    setSubmitStatus('success');
+    setFormData({ full_name: '', email: '', phone: '' });
   };
 
   return (
@@ -131,7 +110,7 @@ const Membership = () => {
                         : 'bg-gray-700 hover:bg-primary'
                     }`}
                   >
-                    Apply Now
+                    Try This Plan
                   </button>
                 </div>
               </motion.div>
@@ -169,7 +148,7 @@ const Membership = () => {
             </button>
 
             <h2 className="text-3xl font-heading font-bold text-white mb-2">
-              Apply for Membership
+              Membership Application Demo
             </h2>
             <p className="text-gray-400 mb-6">
               {selectedPlan?.name} - ₹{selectedPlan?.price}
@@ -177,16 +156,11 @@ const Membership = () => {
 
             {submitStatus === 'success' && (
               <div className="bg-green-500/20 border border-green-500 text-green-500 p-4 rounded-lg mb-6">
-                Application submitted successfully! We'll contact you soon.
+                Demo complete. Your application was not stored or sent.
               </div>
             )}
 
-            {submitStatus === 'error' && (
-              <div className="bg-red-500/20 border border-red-500 text-red-500 p-4 rounded-lg mb-6">
-                Something went wrong. Please try again.
-              </div>
-            )}
-
+            <p className="mb-6 text-gray-300">Use sample details. This demo does not create a membership.</p>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-300 mb-2">
@@ -236,10 +210,10 @@ const Membership = () => {
 
               <button
                 type="submit"
-                disabled={isSubmitting}
+
                 className="w-full bg-primary hover:bg-primary-dark text-white py-3 rounded-lg font-bold transition-all duration-300 disabled:opacity-50"
               >
-                {isSubmitting ? 'Submitting...' : 'Submit Application'}
+                Preview Application
               </button>
             </form>
 
