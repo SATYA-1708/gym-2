@@ -7,7 +7,6 @@ import {
   FaClock,
   FaWhatsapp
 } from 'react-icons/fa';
-import { saveContactInquiry } from '../lib/localStorage';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -16,7 +15,6 @@ const Contact = () => {
     phone: '',
     message: ''
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
   const handleInputChange = (e) => {
@@ -25,19 +23,8 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-
-    try {
-      saveContactInquiry(formData);
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', phone: '', message: '' });
-    } catch (error) {
-      console.error('Failed to save contact inquiry locally', error);
-      setSubmitStatus('error');
-    } finally {
-      setIsSubmitting(false);
-    }
+    setSubmitStatus('success');
+    setFormData({ name: '', email: '', phone: '', message: '' });
   };
 
   const contactInfo = [
@@ -146,21 +133,16 @@ const Contact = () => {
             >
               <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-8">
                 <h2 className="text-3xl font-heading font-bold text-white mb-6">
-                  Send us a Message
+                  Try the contact form
                 </h2>
 
                 {submitStatus === 'success' && (
                   <div className="bg-green-500/20 border border-green-500 text-green-500 p-4 rounded-lg mb-6">
-                    Thank you! We'll get back to you within 24 hours.
+                    Demo complete. Your message was not stored or sent.
                   </div>
                 )}
 
-                {submitStatus === 'error' && (
-                  <div className="bg-red-500/20 border border-red-500 text-red-500 p-4 rounded-lg mb-6">
-                    Something went wrong. Please try again or call us directly.
-                  </div>
-                )}
-
+                <p className="mb-6 text-gray-300">Portfolio demo. Use sample details; messages are not sent.</p>
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
                     <label className="block text-sm font-medium text-gray-300 mb-2">
@@ -225,10 +207,10 @@ const Contact = () => {
 
                   <button
                     type="submit"
-                    disabled={isSubmitting}
+
                     className="w-full bg-primary hover:bg-primary-dark text-white py-4 rounded-lg font-bold transition-all duration-300 hover:scale-105 disabled:opacity-50 disabled:hover:scale-100"
                   >
-                    {isSubmitting ? 'Sending...' : 'Send Message'}
+                    Preview Message
                   </button>
                 </form>
               </div>
